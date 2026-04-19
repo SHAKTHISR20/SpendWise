@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Expense</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Add Expense</h1>
+
+<form method="POST">
+<input type="number" name="amount" placeholder="Amount" required>
+
+<select name="category">
+<option>Food</option>
+<option>Travel</option>
+<option>Shopping</option>
+<option>Movies</option>
+<option>Groceries</option>
+<option>Recharge</option>
+<option>Petrol</option>
+<option>Other</option>
+</select>
+
+<input type="date" name="date" required>
+
+<button>Add</button>
+</form>
+
+<a href="/">Back</a>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpendWise</title>
+<p style="text-align:center;">Welcome, {{ session['user'] }}</p>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>SpendWise</h1>
+
+<div class="container">
+
+<a href="/add">Add Expense</a>
+<a href="/income">Add Income</a>
+<a href="/logout">Logout</a>
+
+<h3>Income: ₹{{ income }}</h3>
+<h3>Spent: ₹{{ total }}</h3>
+<h3>Remaining: ₹{{ income - total }}</h3>
+
+<h3>Insights</h3>
+<div class="box">
+{% for a in analysis %}
+<p>{{ a }}</p>
+{% endfor %}
+</div>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Amount</th>
+<th>Category</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+
+{% for exp in expenses %}
+<tr>
+<td>{{ exp.id }}</td>
+<td>{{ exp.amount }}</td>
+<td>{{ exp.category }}</td>
+<td>{{ exp.date }}</td>
+<td><a href="/delete/{{ exp.id }}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<h3 style="text-align:center;">Category Chart</h3>
+<div style="width:250px;margin:auto;">
+<canvas id="chart"></canvas>
+</div>
+
+</div>
+
+<script>
+let data = {};
+{% for exp in expenses %}
+data["{{ exp.category }}"] = (data["{{ exp.category }}"] || 0) + {{ exp.amount }};
+{% endfor %}
+
+if(Object.keys(data).length > 0){
+new Chart(document.getElementById("chart"), {
+type: "pie",
+data: {
+labels: Object.keys(data),
+datasets: [{ data: Object.values(data) }]
+}
+});
+}
+</script>
+
+</body>
+</html>
